@@ -21,7 +21,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	parsedData := strings.Split(data, ",")
 
 	if len(parsedData) != 2 {
-		return 0, 0, errors.New("ошибка")
+		return 0, 0, errors.New("длина parsedData должна равняться двум")
 	}
 	steps, err := strconv.Atoi(parsedData[0])
 
@@ -60,6 +60,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 
 	if err != nil {
+		fmt.Println(err)
 		return ""
 	}
 

@@ -23,7 +23,7 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	parsedData := strings.Split(data, ",")
 
 	if len(parsedData) != 3 {
-		return 0, "", 0, errors.New("ошибка")
+		return 0, "", 0, errors.New("длина parsedData должа равняться трем")
 	}
 
 	steps, err := strconv.Atoi(parsedData[0])
@@ -78,11 +78,12 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		return "", errors.New("ошибка")
 	}
 
+	dist := distance(steps, height)
+	avSpeed := meanSpeed(steps, height, duration)
+
 	switch activity {
 
 	case "Бег":
-		dist := distance(steps, height)
-		avSpeed := meanSpeed(steps, height, duration)
 		calories, err := RunningSpentCalories(steps, weight, height, duration)
 
 		if err != nil {
@@ -92,8 +93,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", activity, duration.Hours(), dist, avSpeed, calories), nil
 
 	case "Ходьба":
-		dist := distance(steps, height)
-		avSpeed := meanSpeed(steps, height, duration)
+	
 		calories, err := WalkingSpentCalories(steps, weight, height, duration)
 
 		if err != nil {
@@ -109,8 +109,20 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 
-	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
-		return 0, errors.New("ошибка")
+	if steps <= 0 {
+		return 0, errors.New("значение steps должно быть больше нуля")
+	}
+
+	if weight <= 0 {
+		return 0, errors.New("значение weight должно быть больше нуля")
+	}
+
+	if height <= 0 {
+		return 0, errors.New("значение height должно быть больше нуля")
+	}
+
+	if duration <= 0 {
+		return 0, errors.New("значение duration должно быть больше нуля")
 	}
 
 	avSpeed := meanSpeed(steps, height, duration)
